@@ -1,0 +1,27 @@
+<h1 class="display-1 my-5">Jewelry Shop</h1>
+
+<!-- <p>
+    {{ekszerek|json}}
+</p> -->
+{{kosarService.kosarSignal()|json}}
+<div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+
+@for(e of ekszerek; track e.id){
+  <div class="col">
+    <div class="card h-100">
+      <img [src]="e.image" class="card-img-top" [alt]="e.name">
+      <div class="card-body">
+        <h5 class="card-title">{{e.name}}</h5>
+        <p class="card-text">{{e.description}}</p>
+        <p class="card-text">{{e.deposit}} $</p>
+        <p class="card-text">{{e.daily_price}} $</p>
+      </div>
+      <div class="card-footer">
+        <small class="text-body-secondary">
+            <button (click)="addJewelry(e)" type="button" class="btn btn-outline-success"><i class="bi bi-bag-heart"></i></button>
+        </small>
+      </div>
+    </div>
+  </div>
+}
+</div>
